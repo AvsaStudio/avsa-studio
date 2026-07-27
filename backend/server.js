@@ -1,0 +1,15 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import 'dotenv/config';
+import bookings from './api/bookings.js';
+import resourceRouter from './api/resources.js';
+import { errorHandler } from './middleware/errorHandler.js';
+const app=express();
+app.use(helmet());app.use(cors({origin:process.env.CLIENT_URL||'http://localhost:5173'}));app.use(express.json());app.use(morgan('dev'));
+app.get('/api/health',(_q,res)=>res.json({status:'ok'}));
+app.use('/api/bookings',bookings);
+['services','locations','availability','gallery','reviews','contacts'].forEach(name=>app.use(`/api/${name}`,resourceRouter(name)));
+app.use(errorHandler);
+app.listen(process.env.PORT||3001,()=>console.log(`Avsa API listening on ${process.env.PORT||3001}`));

@@ -1,0 +1,4 @@
+import BookingForm from '../components/BookingForm';
+export default function Booking() {
+  return <main className="booking-page"><section className="page-intro"><span className="eyebrow">Bookings · 2026</span><h1>Begin your<br/><em>session.</em></h1><p>Tell us what you’re imagining. We’ll confirm availability, shape the right package, and send a considered proposal within one business day.</p></section><section className="booking-grid"><div className="booking-aside"><span className="eyebrow">What happens next</span><ol><li><span>01</span>We review your request</li><li><span>02</span>You receive a tailored proposal</li><li><span>03</span>A 30% retainer holds the date</li></ol><p>Questions first?<br/><a href="mailto:hello@avsastudio.com">hello@avsastudio.com</a></p></div><BookingForm/></section></main>
+}
